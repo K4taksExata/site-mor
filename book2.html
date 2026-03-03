@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As Crônicas de Pitucha Vol. II 🏺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/book.css">
+</head>
+
+<body>
+    <div id="particles"></div>
+
+    <div class="book" id="book">
+        <!-- PAGE 1: COVER -->
+        <div class="page p1" id="p1">
+            <div class="front cover-front">
+                <p style="font-size: 0.7rem; letter-spacing: 5px; margin-bottom: 20px;">CRÔNICAS DE UM AMOR</p>
+                <h1>Pitucha</h1>
+                <p class="cover-subtitle">VOLUME II: A JORNADA</p>
+                <p style="font-size: 0.7rem; margin-top: 50px; color: var(--gold); opacity: 0.6;">A CONSTRUÇÃO DO NOSSO
+                    MUNDO</p>
+            </div>
+            <div class="back">
+                <h2>I: O Crescimento</h2>
+                <p>Com o tempo, deixamos de ser apenas dois estudantes nos corredores para nos tornarmos parceiros de
+                    vida. Cada conversa, cada segredo compartilhado, foi um tijolo na nossa fundação.</p>
+                <p>Aprendemos a lidar com as manias um do outro, com as crises de riso e com os dias em que apenas um
+                    abraço em silêncio bastava.</p>
+                <p class="cursive">Evolução.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2: CHAPTER 1 -->
+        <div class="page p2" id="p2">
+            <div class="front">
+                <p>A Pitucha não é apenas minha namorada; ela se tornou minha melhor amiga. Aquela pessoa para quem eu
+                    quero contar a primeira coisa boa que acontece, e a primeira pessoa que eu procuro quando o dia é
+                    difícil.</p>
+                <p>Sua força e sua autenticidade me inspiram todos os dias. O jeito que ela encara o mundo, com aquele
+                    brilho no olhar, é o meu combustível favorito.</p>
+                <p>Passamos por tantas coisas juntos... pequenas viagens, conquistas escolares, planos para o futuro.
+                </p>
+            </div>
+            <div class="back">
+                <h2>II: Os Detalhes</h2>
+                <p>São as pequenas coisas que tornam o Volume II tão especial. O jeito que ela sorri quando está
+                    distraída, as piadas internas que só a gente entende, e aquele "para cima de mim jogador" que sempre
+                    me faz rir.</p>
+                <p>Descobrimos novos hobbies, novas músicas e criamos o nosso próprio vocabulário de amor.</p>
+                <p class="cursive">Nossa Sintonia.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 3: CHAPTER 2 -->
+        <div class="page p3" id="p3">
+            <div class="front">
+                <p>Nem tudo são flores, claro. Tivemos nossos desafios, mas cada obstáculo superado só serviu para
+                    mostrar o quão sólido é o que sentimos.</p>
+                <p>Aprendemos que amar é uma escolha diária. E eu escolho você, todos os dias, em todas as versões.</p>
+            </div>
+            <div class="back">
+                <h2>III: Amadurecimento</h2>
+                <p>Não somos mais os mesmos de dois anos atrás. Crescemos. Mudamos. Mas o núcleo do que somos um com o
+                    outro permaneceu intacto.</p>
+                <p>Demos passos importantes, conhecemos famílias, compartilhamos sonhos que antes pareciam distantes.
+                </p>
+                <p class="cursive">Elo Inquebrável.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 4: CHAPTER 4 -->
+        <div class="page p4" id="p4">
+            <div class="front">
+                <p>A cada página virada nesta jornada, percebo que o amor não é um destino, mas o caminho que
+                    percorremos de mãos dadas.</p>
+                <p>O Volume II é sobre a persistência, o cuidado e a admiração mútua que cultivamos dia após dia.</p>
+                <p style="text-align: center; margin-top: 30px; font-weight: bold;">Você é meu porto seguro. ⚓</p>
+                <p class="cursive">Consolidação.</p>
+            </div>
+            <div class="back">
+                <h2>O Brilho Dela</h2>
+                <p>Olho para trás e vejo o quanto construímos. E olho para frente com a empolgação de quem sabe que o
+                    melhor ainda está por vir.</p>
+                <p>Obrigado por não desistir de nós, mesmo quando as coisas parecem complicadas.</p>
+                <p class="cursive">Te amo ontem, hoje e sempre.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 5: BACK COVER -->
+        <div class="page p5" id="p5">
+            <div class="front">
+                <h2>A Jornada Continua</h2>
+                <p style="font-size: 1.1rem; text-align: center; margin-top: 50px;">"O amor é a única aventura que vale
+                    a pena ser vivida intensamente."</p>
+                <p class="cursive" style="font-size: 1.8rem; margin-top: 40px;">Seguimos juntos.</p>
+            </div>
+            <div class="back cover-front" style="border-right: none; border-left: 12px double var(--gold);">
+                <h1 style="font-size: 2rem; border-bottom: none;">Volume II</h1>
+                <p style="font-size: 0.6rem; letter-spacing: 3px; font-family: 'Montserrat';">A JORNADA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="controls">
+        <button class="btn-nav" id="prevBtn" onclick="prev()">Voltar</button>
+        <button class="btn-nav" id="nextBtn" onclick="next()">Seguir</button>
+    </div>
+
+    <script src="js/book.js"></script>
+</body>
+
+</html>

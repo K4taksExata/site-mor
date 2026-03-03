@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As Crônicas de Pitucha Vol. III 🏺</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/book.css">
+</head>
+
+<body>
+    <div id="particles"></div>
+
+    <div class="book" id="book">
+        <!-- PAGE 1: COVER -->
+        <div class="page p1" id="p1">
+            <div class="front cover-front">
+                <p style="font-size: 0.7rem; letter-spacing: 5px; margin-bottom: 20px;">CRÔNICAS DE UM AMOR</p>
+                <h1>Pitucha</h1>
+                <p class="cover-subtitle">VOLUME III: O INFINITO</p>
+                <p style="font-size: 0.7rem; margin-top: 50px; color: var(--gold); opacity: 0.6;">PARA ALÉM DO TEMPO</p>
+            </div>
+            <div class="back">
+                <h2>I: O Futuro</h2>
+                <p>O terceiro volume deste grimório não é sobre o que passou, mas sobre a imensidão do que ainda virá. É
+                    o espaço onde guardamos nossos sonhos mais audaciosos.</p>
+                <p>Vejo um futuro onde continuamos sendo o suporte um do outro, onde construímos um lar cheio de
+                    histórias e risadas constantes.</p>
+                <p class="cursive">Visão.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2: CHAPTER 1 -->
+        <div class="page p2" id="p2">
+            <div class="front">
+                <p>Imagino a gente daqui a dez, vinte, cinquenta anos. Ainda trocando olhares que dizem tudo, ainda
+                    rindo das mesmas piadas bobas que criamos na escola.</p>
+                <p>O amor verdadeiro não envelhece, ele se torna vintage, ganha valor e profundidade com o passar das
+                    décadas.</p>
+                <p>Nossos planos são grandes, mas a vontade de estar juntos é ainda maior.</p>
+            </div>
+            <div class="back">
+                <h2>II: Promessas</h2>
+                <p>Prometo continuar sendo seu fã número um. Prometo te ouvir quando o mundo lá fora estiver barulhento
+                    demais. E prometo que, não importa onde a vida nos leve, minha mão estará na sua.</p>
+                <p>Este volume é um compromisso renovado com a felicidade que encontramos um no outro.</p>
+                <p class="cursive">Lealdade.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 3: CHAPTER 2 -->
+        <div class="page p3" id="p3">
+            <div class="front">
+                <p>A "Odisseia de Pitucha" é uma história sem fim. O grimório nunca estará completo, porque cada novo
+                    dia ao seu lado é uma página em branco pronta para ser preenchida.</p>
+                <p>Você é meu infinito particular, o lugar onde o tempo não tem poder.</p>
+            </div>
+            <div class="back">
+                <h2>III: O Legado</h2>
+                <p>O que estamos escrevendo aqui é eterno. Através destes registros, nossa história de amor se torna
+                    imortal.</p>
+                <p>Que quem um dia ler estas crônicas sinta a pulsação de dois corações que decidiram bater no mesmo
+                    ritmo.</p>
+                <p class="cursive">Eternidade.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 4: CHAPTER 4 -->
+        <div class="page p4" id="p4">
+            <div class="front">
+                <p>E assim, encerramos este volume sabendo que ele é apenas o prefácio de uma vida inteira.</p>
+                <p>Obrigado por ser a protagonista desse livro, a musa dessas palavras e a razão do meu sorriso.</p>
+                <p style="text-align: center; margin-top: 30px; font-weight: bold;">Até o infinito e além. 🌌</p>
+                <p class="cursive">Infinito.</p>
+            </div>
+            <div class="back">
+                <h2>Nota Final</h2>
+                <p>Este volume fica aberto para todas as memórias que ainda vamos criar. O melhor capítulo é sempre o
+                    próximo.</p>
+                <p>Com todo o meu amor, para a minha eterna Pitucha.</p>
+                <p class="cursive">Te amo para sempre.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 5: BACK COVER -->
+        <div class="page p5" id="p5">
+            <div class="front">
+                <h2>O Começo de Tudo</h2>
+                <p style="font-size: 1.1rem; text-align: center; margin-top: 50px;">"Se o amor for verdadeiro, o fim é
+                    apenas um novo recomeço."</p>
+                <p class="cursive" style="font-size: 1.8rem; margin-top: 40px;">Para sempre seu.</p>
+            </div>
+            <div class="back cover-front" style="border-right: none; border-left: 12px double var(--gold);">
+                <h1 style="font-size: 2rem; border-bottom: none;">Volume III</h1>
+                <p style="font-size: 0.6rem; letter-spacing: 3px; font-family: 'Montserrat';">O INFINITO</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="controls">
+        <button class="btn-nav" id="prevBtn" onclick="prev()">Voltar</button>
+        <button class="btn-nav" id="nextBtn" onclick="next()">Seguir</button>
+    </div>
+
+    <script src="js/book.js"></script>
+</body>
+
+</html>

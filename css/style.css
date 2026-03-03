@@ -1,0 +1,224 @@
+:root {
+    --bg-deep: #0f051a;
+    --purple-magic: #6d28d9;
+    --magenta-glow: #e021ff;
+    --cream: #fff5f8;
+    --glass-book: rgba(255, 245, 248, 0.08);
+    --border-magic: rgba(224, 33, 255, 0.3);
+    --text-dark: #2a0a4a;
+    --text-light: #f3e8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-deep);
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    background-image: url('../book_bg.png'); /* Paths relative to index.css if necessary */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.overlay-mask {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, transparent, rgba(15, 5, 26, 0.85));
+    z-index: 1;
+    pointer-events: none;
+}
+
+#particles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle var(--speed) infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+.container {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 1000px;
+    margin: 60px auto;
+    background: var(--glass-book);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--border-magic);
+    border-radius: 20px;
+    padding: 60px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    animation: pageReveal 1s ease-out;
+}
+
+@keyframes pageReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--magenta-glow);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px rgba(224, 33, 255, 0.4);
+    text-align: center;
+}
+
+p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: justify;
+    font-weight: 300;
+}
+
+.cursive {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.5rem;
+    color: var(--magenta-glow);
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Navigation Buttons */
+.nav-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    width: 100%;
+}
+
+.btn-page {
+    padding: 12px 30px;
+    background: rgba(109, 40, 217, 0.2);
+    border: 1px solid var(--border-magic);
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    border-radius: 30px;
+    transition: all 0.3s;
+}
+
+.btn-page:hover {
+    background: var(--purple-magic);
+    box-shadow: 0 0 20px var(--magenta-glow);
+    transform: scale(1.05);
+}
+
+.btn-home {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: var(--glass-book);
+    padding: 10px 15px;
+    border: 1px solid var(--border-magic);
+    border-radius: 50%;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+/* Timers Styling */
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.timer-unit {
+    background: rgba(109, 40, 217, 0.15);
+    padding: 20px 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(224, 33, 255, 0.2);
+}
+
+.timer-val {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 2.22rem;
+    color: var(--magenta-glow);
+    font-weight: 700;
+}
+
+.timer-lab {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+/* Gallery Styling */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.photo-card {
+    background: var(--bg-deep);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-magic);
+    transition: transform 0.4s;
+}
+
+.photo-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    border-color: var(--magenta-glow);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.photo-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.photo-info h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--magenta-glow);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .container { padding: 30px 20px; }
+    .timer-val { font-size: 1.5rem; }
+    .cursive { font-size: 2.5rem; }
+    p { font-size: 1.1rem; }
+}

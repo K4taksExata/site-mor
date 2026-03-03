@@ -1,0 +1,288 @@
+:root {
+    --bg-dark: #120904;
+    --leather-brown: #5d4037;
+    /* Strong Chocolate Brown */
+    --paper-old: #fdf5e6;
+    --ink-sepia: #3e2723;
+    --gold: #d4af37;
+    --book-width: 450px;
+    --book-height: 600px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at center, #2d1a0a 0%, #0a0501 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    perspective: 2000px;
+}
+
+/* Dust Particles */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.dust {
+    position: absolute;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 50%;
+    animation: drift var(--speed) infinite linear;
+}
+
+@keyframes drift {
+    from {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    to {
+        transform: translateY(-10vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* The Book Engine */
+.book {
+    position: relative;
+    width: var(--book-width);
+    height: var(--book-height);
+    transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 1;
+}
+
+/* Leaf Sides */
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding: 50px;
+    backface-visibility: hidden;
+    background: var(--paper-old);
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23grain)" opacity="0.08"/></svg>');
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page shading/edges */
+.front::after,
+.back::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 40px rgba(93, 64, 55, 0.2);
+    pointer-events: none;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* Flipped State */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Z-indexing layers */
+.p1 {
+    z-index: 10;
+}
+
+.p2 {
+    z-index: 9;
+}
+
+.p3 {
+    z-index: 8;
+}
+
+.p4 {
+    z-index: 7;
+}
+
+.p5 {
+    z-index: 6;
+}
+
+.page.flipped {
+    z-index: auto;
+}
+
+/* DEEP BROWN LEATHER COVER */
+.cover-front,
+.cover-back {
+    background: var(--leather-brown) !important;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="texture"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="5"/></filter><rect width="100%" height="100%" filter="url(%23texture)" opacity="0.4"/></svg>') !important;
+    border: 12px double var(--gold) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--gold);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+.cover-front h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.cover-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--paper-old);
+    opacity: 0.8;
+}
+
+/* Internal Typography */
+h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--ink-sepia);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 10px;
+}
+
+p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    text-align: justify;
+    color: var(--ink-sepia);
+    font-style: italic;
+}
+
+.cursive {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.8rem;
+    color: var(--ink-sepia);
+    text-align: center;
+    margin-top: auto;
+}
+
+/* Controls */
+.controls {
+    position: fixed;
+    bottom: 30px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+.btn-nav {
+    padding: 12px 35px;
+    background: var(--leather-brown);
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.btn-nav:hover {
+    background: #4e342e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Timers Old Style */
+.timer-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.t-unit {
+    background: rgba(0, 0, 0, 0.04);
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.t-val {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--ink-sepia);
+    font-weight: 700;
+}
+
+.t-lab {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: var(--ink-sepia);
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .book {
+        width: 320px;
+        height: 480px;
+    }
+
+    .back,
+    .front {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+}

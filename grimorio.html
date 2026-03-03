@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Grimório | A Odisseia de Pitucha ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/layout.css">
+    <style>
+        #grimorio {
+            background-color: #0d0602;
+            color: var(--white);
+            max-width: 100%;
+            text-align: center;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .book-container {
+            width: 100%;
+            height: 750px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+            border: none;
+            background: #000;
+        }
+
+        .book-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .book-intro {
+            margin-bottom: 30px;
+        }
+
+        .vol-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 20px;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .vol-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .vol-btn.active {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">L<span>K</span></a>
+        <div class="nav-links">
+            <a href="index.html">Início</a>
+            <a href="historia.html">A História</a>
+            <a href="gallery.html">Galeria</a>
+            <a href="grimorio.html" class="active">O Grimório</a>
+        </div>
+    </nav>
+
+    <main id="grimorio">
+        <div class="book-intro">
+            <span class="subtitle">O Manuscrito Sagrado</span>
+            <h2 style="color: var(--white); font-size: 3rem; font-family: 'Playfair Display', serif;">O Grimório</h2>
+            <p
+                style="color: rgba(255,255,255,0.6); margin-top: 15px; max-width: 700px; margin-left: auto; margin-right: auto; font-family: 'Outfit';">
+                Onde guardamos os registros mais profundos da nossa linha do tempo em formato interativo.</p>
+        </div>
+
+        <div class="volume-selector" style="margin-bottom: 30px; display: flex; justify-content: center; gap: 15px;">
+            <button onclick="changeVolume('book.html')" class="vol-btn active">Volume I</button>
+            <button onclick="changeVolume('book2.html')" class="vol-btn">Volume II</button>
+            <button onclick="changeVolume('book3.html')" class="vol-btn">Volume III</button>
+        </div>
+
+        <div class="book-container">
+            <iframe src="book.html" id="book-frame" class="book-frame"></iframe>
+        </div>
+
+        <script>
+            function changeVolume(url) {
+                document.getElementById('book-frame').src = url;
+
+                // Atualizar estado ativo dos botões
+                document.querySelectorAll('.vol-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('onclick').includes(url)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+        </script>
+    </main>
+
+    <footer>
+        <div class="logo footer-logo">L<span>K</span></div>
+        <p class="footer-text">Pitucha: Para cima de mim jogador</p>
+        <p style="margin-top: 15px; opacity: 0.4; font-size: 0.65rem;">© 2024-2026 • Nossa Odisseia Infinita</p>
+    </footer>
+</body>
+
+</html>
